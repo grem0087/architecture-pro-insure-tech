@@ -1,0 +1,158 @@
+<mxfile host="app.diagrams.net" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/145.0.0.0 Safari/537.36" version="29.5.1">
+  <diagram id="insuretech-containers" name="InsureTech Container Diagram">
+    <mxGraphModel dx="3826" dy="751" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2400" pageHeight="1600" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="boundary" parent="1" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;dashPattern=5 5;fillColor=none;strokeColor=#666666;fontSize=14;fontStyle=1;verticalAlign=bottom;align=left;spacingLeft=10;spacingBottom=10;arcSize=3;" value="InsureTech Prod&lt;br&gt;[Kubernetes кластер]" vertex="1">
+          <mxGeometry height="1180" width="1680" x="160" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="client" parent="1" style="shape=mxgraph.c4.person2;whiteSpace=wrap;html=1;align=center;metaEdit=1;points=[];resizable=1;fillColor=#08427B;fontColor=#ffffff;strokeColor=#073B6B;fontSize=12;" value="Клиент&#xa;[Person]&#xa;&#xa;Клиент" vertex="1">
+          <mxGeometry height="120" width="140" x="470" y="70" as="geometry" />
+        </mxCell>
+        <mxCell id="payment" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;fontColor=#ffffff;strokeColor=#666666;fontSize=11;align=center;" value="Платёжный сервис&#xa;[Software System]&#xa;&#xa;Внешний платёжный сервис" vertex="1">
+          <mxGeometry height="100" width="120" x="10" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="partners" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;fontColor=#ffffff;strokeColor=#666666;fontSize=11;align=center;" value="Системы партнёров&lt;br&gt;[Software System]&lt;br&gt;&lt;br&gt;Системы партнёров,&lt;br&gt;интегрирующие страховые&lt;br&gt;услуги в свои продукты" vertex="1">
+          <mxGeometry height="120" width="120" x="-10" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="ins-companies" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#999999;fontColor=#ffffff;strokeColor=#666666;fontSize=11;align=center;" value="Системы страховых&lt;br&gt;компаний&lt;br&gt;[Software System]&lt;br&gt;&lt;br&gt;Системы страховых компаний,&lt;br&gt;предоставляющие API для&lt;br&gt;получения актуальных продуктов" vertex="1">
+          <mxGeometry height="140" width="160" x="1910" y="640" as="geometry" />
+        </mxCell>
+        <mxCell id="cdn" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;fontColor=#ffffff;strokeColor=#3C7FC0;fontSize=11;align=center;" value="CDN&#xa;[CloudFront / etc.]&#xa;&#xa;Кэширование статического&#xa;контента (JS, CSS, изображения)" vertex="1">
+          <mxGeometry height="80" width="160" x="190" y="100" as="geometry" />
+        </mxCell>
+        <mxCell id="web" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;fontColor=#ffffff;strokeColor=#3C7FC0;fontSize=11;align=center;" value="InsureTech Web&#xa;[Container: JavaScript, React]&#xa;&#xa;Веб-приложение InsureTech" vertex="1">
+          <mxGeometry height="90" width="180" x="450" y="290" as="geometry" />
+        </mxCell>
+        <mxCell id="api-gateway" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;fontColor=#ffffff;strokeColor=#3C7FC0;fontSize=11;align=center;fontStyle=1;" value="API Gateway&#xa;[Container: Kong / Nginx]&#xa;&#xa;Rate Limiting, аутентификация,&#xa;маршрутизация, throttling,&#xa;квотирование по партнёрам" vertex="1">
+          <mxGeometry height="100" width="200" x="440" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="core-app" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;fontColor=#ffffff;strokeColor=#3C7FC0;fontSize=11;align=center;" value="core-app&lt;br&gt;[Container: Kotlin, SpringBoot]&lt;br&gt;&lt;br&gt;Монолитное приложение:&lt;br&gt;— отображает продукты&lt;br&gt;— оформляет страховки&lt;br&gt;— отображает оформленные&lt;br&gt;&lt;br&gt;Circuit Breaker, Retry&lt;br&gt;Transactional Outbox" vertex="1">
+          <mxGeometry height="160" width="220" x="430" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="redis" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;fontColor=#ffffff;strokeColor=#3C7FC0;fontSize=11;align=center;" value="Redis Cache&#xa;[Container: Redis Cluster]&#xa;&#xa;Кэширование продуктов,&#xa;тарифов, сессий" vertex="1">
+          <mxGeometry height="80" width="160" x="790" y="530" as="geometry" />
+        </mxCell>
+        <mxCell id="client-info" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;fontColor=#ffffff;strokeColor=#3C7FC0;fontSize=11;align=center;" value="client-info&#xa;[Container: Kotlin, SpringBoot]&#xa;&#xa;Сервис для учёта&#xa;клиентских данных" vertex="1">
+          <mxGeometry height="90" width="180" x="760" y="335" as="geometry" />
+        </mxCell>
+        <mxCell id="client-info-db" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#438DD5;fontColor=#ffffff;strokeColor=#3C7FC0;fontSize=11;align=center;size=15;" value="client-info-db&lt;br&gt;[Container: PostgreSQL]&lt;br&gt;&lt;br&gt;Хранение клиентских данных&lt;br&gt;(ФИО, телефон, паспорт и др.)&lt;br&gt;Primary + Replica" vertex="1">
+          <mxGeometry height="100" width="160" x="1050" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="ins-aggregator" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;fontColor=#ffffff;strokeColor=#3C7FC0;fontSize=11;align=center;" value="ins-product-aggregator&#xa;[Container: Kotlin, SpringBoot]&#xa;&#xa;Сервис интеграции со&#xa;страховыми компаниями&#xa;для получения информации&#xa;о продуктах и тарифах.&#xa;&#xa;Circuit Breaker, Retry,&#xa;Bulkhead" vertex="1">
+          <mxGeometry height="160" width="220" x="1350" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="ins-aggregator-db" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#438DD5;fontColor=#ffffff;strokeColor=#3C7FC0;fontSize=11;align=center;size=15;" value="aggregator-cache-db&#xa;[Container: PostgreSQL]&#xa;&#xa;Локальный кэш данных&#xa;от страховых компаний&#xa;Primary + Replica" vertex="1">
+          <mxGeometry height="100" width="160" x="1380" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="core-db" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#438DD5;fontColor=#ffffff;strokeColor=#3C7FC0;fontSize=11;align=center;size=15;" value="core-db&#xa;[Container: PostgreSQL]&#xa;&#xa;Хранение тарифов,&#xa;страховых полисов,&#xa;заявок на страховки&#xa;+ Outbox table&#xa;&#xa;Primary + Replica(s)" vertex="1">
+          <mxGeometry height="130" width="180" x="490" y="870" as="geometry" />
+        </mxCell>
+        <mxCell id="ins-settlement" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#438DD5;fontColor=#ffffff;strokeColor=#3C7FC0;fontSize=11;align=center;" value="ins-comp-settlement&#xa;[Container: Kotlin, SpringBoot]&#xa;&#xa;Сервис взаиморасчётов&#xa;со страховыми компаниями" vertex="1">
+          <mxGeometry height="100" width="200" x="1340" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="ins-settlement-db" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;fillColor=#438DD5;fontColor=#ffffff;strokeColor=#3C7FC0;fontSize=11;align=center;size=15;" value="ins-comp-settlement-db&#xa;[Container: PostgreSQL]&#xa;&#xa;Хранение данных об&#xa;оформленных страховках и&#xa;взаиморасчётах&#xa;Primary + Replica" vertex="1">
+          <mxGeometry height="120" width="200" x="1340" y="850" as="geometry" />
+        </mxCell>
+        <mxCell id="monitoring" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2ECC71;fontColor=#ffffff;strokeColor=#27AE60;fontSize=11;align=center;fontStyle=1;" value="Мониторинг и Алертинг&#xa;[Container: Prometheus +&#xa;Grafana + AlertManager]&#xa;&#xa;Сбор метрик, визуализация,&#xa;оповещения. SLI/SLO дашборды" vertex="1">
+          <mxGeometry height="120" width="200" x="930" y="1260" as="geometry" />
+        </mxCell>
+        <mxCell id="logging" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#2ECC71;fontColor=#ffffff;strokeColor=#27AE60;fontSize=11;align=center;" value="Централизованные логи&#xa;[Container: ELK / Loki]&#xa;&#xa;Сбор и анализ логов&#xa;всех сервисов" vertex="1">
+          <mxGeometry height="100" width="200" x="1140" y="1270" as="geometry" />
+        </mxCell>
+        <mxCell id="outbox-relay" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E67E22;fontColor=#ffffff;strokeColor=#D35400;fontSize=11;align=center;fontStyle=1;" value="Transactional Outbox&lt;br&gt;[Container: Debezium / CDC]&lt;br&gt;&lt;br&gt;Читает outbox-таблицу&lt;br&gt;core-db и публикует&lt;br&gt;события в Kafka" vertex="1">
+          <mxGeometry height="100" width="180" x="780" y="870" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-client-cdn" edge="1" parent="1" source="client" style="endArrow=block;endFill=1;html=1;strokeColor=#333333;fontSize=10;" target="cdn" value="Загрузка статики">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-client-web" edge="1" parent="1" source="client" style="endArrow=block;endFill=1;html=1;strokeColor=#333333;fontSize=10;" target="web" value="Использует&#xa;[HTTPS]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-web-gw" edge="1" parent="1" source="web" style="endArrow=block;endFill=1;html=1;strokeColor=#333333;fontSize=10;" target="api-gateway" value="REST API&#xa;[HTTPS]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-partners-gw" edge="1" parent="1" source="partners" style="endArrow=block;endFill=1;html=1;strokeColor=#FF0000;fontSize=10;fontStyle=1;strokeWidth=2;" target="api-gateway" value="REST API&#xa;[HTTPS]&#xa;Rate Limited">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-gw-core" edge="1" parent="1" source="api-gateway" style="endArrow=block;endFill=1;html=1;strokeColor=#333333;fontSize=10;" target="core-app" value="Маршрутизация&#xa;[REST]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-payment-core" edge="1" parent="1" source="payment" style="endArrow=block;endFill=1;html=1;strokeColor=#333333;fontSize=10;" target="core-app" value="Проведение оплаты&#xa;[REST]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-web-clientinfo" edge="1" parent="1" source="web" style="endArrow=block;endFill=1;html=1;strokeColor=#333333;fontSize=10;" target="client-info" value="Получение / сохранение&#xa;информации о клиентах&#xa;[REST]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-core-clientinfo" edge="1" parent="1" source="core-app" style="endArrow=block;endFill=1;html=1;strokeColor=#333333;fontSize=10;" target="client-info" value="Получение / сохранение&#xa;информации о клиентах&#xa;[REST]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-clientinfo-db" edge="1" parent="1" source="client-info" style="endArrow=block;endFill=1;html=1;strokeColor=#333333;fontSize=10;" target="client-info-db" value="Работа с данными&#xa;[TCP]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-core-redis" edge="1" parent="1" source="core-app" style="endArrow=block;endFill=1;html=1;strokeColor=#333333;fontSize=10;" target="redis" value="Чтение/запись кэша&#xa;[TCP]">
+          <mxGeometry relative="1" x="0.1956" y="6" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-core-db" edge="1" parent="1" source="core-app" style="endArrow=block;endFill=1;html=1;strokeColor=#333333;fontSize=10;exitX=0.658;exitY=0.997;exitDx=0;exitDy=0;exitPerimeter=0;" target="core-db" value="Работа с данными&#xa;+ Outbox запись&#xa;[TCP]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-agg-inscomp" edge="1" parent="1" source="ins-aggregator" style="endArrow=block;endFill=1;html=1;strokeColor=#333333;fontSize=10;" target="ins-companies" value="Получение информации&#xa;о продуктах и тарифах&#xa;[REST / SOAP / GraphQL]&#xa;Circuit Breaker">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-agg-db" edge="1" parent="1" source="ins-aggregator" style="endArrow=block;endFill=1;html=1;strokeColor=#333333;fontSize=10;" target="ins-aggregator-db" value="Кэширование данных&#xa;от страховых компаний&#xa;[TCP]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-agg-kafka" edge="1" parent="1" source="ins-aggregator" style="endArrow=block;endFill=1;html=1;strokeColor=#D35400;fontSize=10;fontStyle=1;strokeWidth=2;entryX=0.131;entryY=-0.012;entryDx=0;entryDy=0;entryPerimeter=0;" target="4uW0J1swVnMDrHGM0lSD-1" value="Публикация событий&#xa;product-updates&#xa;[Kafka Producer]">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1105.0935550935556" y="693.8045738045737" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-kafka-core" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;strokeColor=#D35400;fontSize=10;fontStyle=1;strokeWidth=2;" target="core-app" value="Подписка на&#xa;product-updates&#xa;[Kafka Consumer]">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="924.7314578005116" y="711.4066496163682" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-outbox-coredb" edge="1" parent="1" source="outbox-relay" style="endArrow=block;endFill=1;html=1;strokeColor=#E67E22;fontSize=10;fontStyle=1;strokeWidth=2;" target="core-db" value="CDC / Poll&#xa;outbox table">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-outbox-kafka" edge="1" parent="1" source="outbox-relay" style="endArrow=block;endFill=1;html=1;strokeColor=#E67E22;fontSize=10;fontStyle=1;strokeWidth=2;entryX=1;entryY=0;entryDx=0;entryDy=157.5;entryPerimeter=0;" target="4uW0J1swVnMDrHGM0lSD-1" value="Публикация событий&#xa;insurance-policy-issued&#xa;[Kafka Producer]">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="985.7894736842109" y="764.2105263157894" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-kafka-settlement" edge="1" parent="1" source="4uW0J1swVnMDrHGM0lSD-1" style="endArrow=block;endFill=1;html=1;strokeColor=#D35400;fontSize=10;fontStyle=1;strokeWidth=2;exitX=0.754;exitY=-0.012;exitDx=0;exitDy=0;exitPerimeter=0;" target="ins-settlement" value="Подписка на&#xa;product-updates +&#xa;insurance-policy-issued&#xa;[Kafka Consumer]">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1118.8461538461543" y="738.1730769230769" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-settlement-db" edge="1" parent="1" source="ins-settlement" style="endArrow=block;endFill=1;html=1;strokeColor=#333333;fontSize=10;" target="ins-settlement-db" value="Работа с данными&#xa;[TCP]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-settlement-inscomp" edge="1" parent="1" source="ins-settlement" style="endArrow=block;endFill=1;html=1;strokeColor=#333333;fontSize=10;" target="ins-companies" value="Передача данных для&#xa;взаиморасчётов&#xa;[REST / SOAP / GraphQL]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-core-payment" edge="1" parent="1" source="core-app" style="endArrow=block;endFill=1;html=1;strokeColor=#333333;fontSize=10;" target="payment" value="Проведение оплаты&#xa;за страховку&#xa;[REST]">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel-mon-all" edge="1" parent="1" source="monitoring" style="endArrow=block;endFill=1;html=1;strokeColor=#2ECC71;fontSize=10;dashed=1;entryX=0.072;entryY=0.983;entryDx=0;entryDy=0;entryPerimeter=0;" target="core-app" value="Сбор метрик&#xa;со всех сервисов&#xa;[Prometheus scrape]">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="446" y="1320" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="rel-mon-kafka" edge="1" parent="1" source="monitoring" style="endArrow=block;endFill=1;html=1;strokeColor=#2ECC71;fontSize=10;dashed=1;" value="Мониторинг Kafka&#xa;[JMX / Prometheus]">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1028.3938814531557" y="789.0630975143404" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="4uW0J1swVnMDrHGM0lSD-1" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=15;direction=south;fillColor=#D35400;" value="&lt;span style=&quot;color: rgb(255, 255, 255); font-size: 11px; font-weight: 700;&quot;&gt;Apache Kafka&lt;/span&gt;&lt;br style=&quot;color: rgb(255, 255, 255); font-size: 11px; font-weight: 700;&quot;&gt;&lt;span style=&quot;color: rgb(255, 255, 255); font-size: 11px; font-weight: 700;&quot;&gt;[Container: Kafka Cluster]&lt;/span&gt;&lt;br style=&quot;color: rgb(255, 255, 255); font-size: 11px; font-weight: 700;&quot;&gt;&lt;font style=&quot;color: rgb(255, 255, 255);&quot;&gt;=====================&lt;/font&gt;&lt;br style=&quot;color: rgb(255, 255, 255); font-size: 11px; font-weight: 700;&quot;&gt;&lt;span style=&quot;color: rgb(255, 255, 255); font-size: 11px; font-weight: 700;&quot;&gt;Event Streaming Platform&lt;/span&gt;&lt;br style=&quot;color: rgb(255, 255, 255); font-size: 11px; font-weight: 700;&quot;&gt;&lt;br style=&quot;color: rgb(255, 255, 255); font-size: 11px; font-weight: 700;&quot;&gt;&lt;span style=&quot;color: rgb(255, 255, 255); font-size: 11px; font-weight: 700;&quot;&gt;Топики:&lt;/span&gt;&lt;br style=&quot;color: rgb(255, 255, 255); font-size: 11px; font-weight: 700;&quot;&gt;&lt;span style=&quot;color: rgb(255, 255, 255); font-size: 11px; font-weight: 700;&quot;&gt;product-updates&lt;/span&gt;&lt;br style=&quot;color: rgb(255, 255, 255); font-size: 11px; font-weight: 700;&quot;&gt;&lt;span style=&quot;color: rgb(255, 255, 255); font-size: 11px; font-weight: 700;&quot;&gt;insurance-policy-issued&lt;br&gt;osago_in; osago_out&lt;/span&gt;" vertex="1">
+          <mxGeometry height="130" width="240" x="900" y="630" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
